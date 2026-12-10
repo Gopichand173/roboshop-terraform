@@ -31,5 +31,5 @@ instances = {
   }
 }
 
-env = dev
+env = "dev"
 ami = "ami-0eec78ea4cbaaf5bd"
