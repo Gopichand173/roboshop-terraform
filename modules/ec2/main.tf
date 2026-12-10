@@ -5,6 +5,6 @@ resource "aws_instance" "web" {
 
 
   tags = {
-    Name = each.key
+    Name = "${var.name}-${var.env}"
   }
 }

@@ -30,3 +30,6 @@ instances = {
     instance_type = "t3.small"
   }
 }
+
+env = dev
+ami = "ami-0eec78ea4cbaaf5bd"
