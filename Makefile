@@ -3,7 +3,7 @@ dev-init:
 	rm -f .terraform/terraform.tfstate
 	terraform init -backend-config=environments/dev/state.tfvars
 
-dev-plan:
+dev-plan: dev-init
 	terraform plan -var-file=./environments/dev/main.tfvars
 
 dev-apply: dev-init
@@ -17,11 +17,11 @@ prod-init:
 	rm -f .terraform/terraform.tfstate
 	terraform init -backend-config=environments/prod/state.tfvars
 
-prod-plan:
-	terraform plan -var-file=./environments/dev/main.tfvars
+prod-plan: prod-init
+	terraform plan -var-file=./environments/prod/main.tfvars
 
 prod-apply: prod-init
-	terraform apply -var-file=./environments/dev/main.tfvars -auto-approve
+	terraform apply -var-file=./environments/prod/main.tfvars -auto-approve
 
 prod-destroy: prod-init
-	terraform destroy -var-file=./environments/dev/main.tfvars -auto-approve
+	terraform destroy -var-file=./environments/prod/main.tfvars -auto-approve
