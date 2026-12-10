@@ -1,7 +1,6 @@
 resource "aws_instance" "web" {
-  for_each      = each.value
   ami           = var.ami
-  instance_type = each.value["instance_type"]
+  instance_type = var.instance_type
 
 
   tags = {
