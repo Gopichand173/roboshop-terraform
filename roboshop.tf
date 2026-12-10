@@ -1,8 +1,14 @@
 provider "aws" {}
 
+variable "ami"{
+  default = "ami-0eec78ea4cbaaf5bd"
+}
+variable "instance_type"{
+  default = "t3.small"
+}
 resource "aws_instance" "web" {
-  ami           = "ami-0eec78ea4cbaaf5bd"
-  instance_type = "t3.micro"
+  ami           = var.ami
+  instance_type = var.instance_type
 
 
   tags = {
