@@ -5,13 +5,13 @@ resource "aws_instance" "instance" {
 
 
   tags = {
-    Name = local.tagname
+    Name = local.tagName
   }
 }
 
 resource "aws_route53_record" "record" {
   zone_id = var.zone_id
-  name    = local.dnsname
+  name    = local.dnsName
   type    = "A"
   ttl     = 30
   records = [aws_instance.instance.private_ip]
@@ -19,10 +19,10 @@ resource "aws_route53_record" "record" {
 
 resource "aws_route53_record" "public" {
   zone_id = var.zone_id
-  name    = local.tagname
+  name    = local.dnsNamePublic
   type    = "A"
   ttl     = 30
-  records = [aws_instance.instance.private_ip]
+  records = [aws_instance.instance.public_ip]
 }
 
 resource "null_resource" "ansible"{
