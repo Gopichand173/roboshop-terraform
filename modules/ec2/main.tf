@@ -6,14 +6,6 @@ resource "aws_instance" "instance" {
   tags = {
     Name = "${var.name}-${var.env}"
   }
-  provisioner "local-exec"{
-
-    command = <<ANSIBLE
-cd /home/ec2-user/roboshop-ansible
-make role_name=$(var.name)
-ANSIBLE
-
-  }
 }
 
 resource "aws_route53_record" "record" {
@@ -22,4 +14,15 @@ resource "aws_route53_record" "record" {
   type    = "A"
   ttl     = 30
   records = [aws_instance.instance.private_ip]
+}
+
+resource "null_resource" "dns"{
+  provisioner "local-exec"{
+
+    command = <<ANSIBLE
+cd /home/ec2-user/roboshop-ansible
+make role_name=$(var.name)
+ANSIBLE
+
+  }
 }
