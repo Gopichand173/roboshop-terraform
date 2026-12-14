@@ -1,4 +1,5 @@
 module "tools"{
+  for_each      = var.tools
   source = "../modules/ec2"
   ami           = var.ami
   env           = null
@@ -7,10 +8,3 @@ module "tools"{
   zone_id       = var.zone_id
 }
 
-variable "tools"{
-  default = {
-    vault = {
-      ami       = "ami-0eec78ea4cbaaf5bd"
-    }
-  }
-}
