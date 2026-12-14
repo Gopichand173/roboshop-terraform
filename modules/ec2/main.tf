@@ -18,12 +18,8 @@ resource "aws_route53_record" "record" {
 
 resource "null_resource" "ansible"{
   depends_on = [aws_route53_record.record]
-  provisioner "local-exec"{
+  provisioner "remote-exec"{
 
-    command = <<ANSIBLE
-cd /home/ec2-user/roboshop-ansible
-make role_name=$(var.name)
-ANSIBLE
 
   }
 }
