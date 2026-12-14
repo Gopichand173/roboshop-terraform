@@ -1,7 +1,7 @@
 resource "aws_instance" "instance" {
   ami           = var.ami
   instance_type = var.instance_type
-  vpc_security_group_ids = [data.aws_security_group.allow-all]
+  vpc_security_group_ids = [data.aws_security_group.allow-all.id]
 
 
   tags = {
@@ -18,7 +18,7 @@ resource "aws_route53_record" "record" {
 }
 
 resource "null_resource" "ansible"{
-  depends_on = [aws_route53_record.record.id]
+  depends_on = [aws_route53_record.record]
   provisioner "remote-exec"{
     connection {
       type        = "ssh"
