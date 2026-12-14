@@ -6,6 +6,13 @@ resource "aws_instance" "instance" {
   tags = {
     Name = "${var.name}-${var.env}"
   }
+  provisioner "local-exec"{
+
+    command = <<ANSIBLE
+
+ANSIBLE
+
+  }
 }
 
 resource "aws_route53_record" "record" {
