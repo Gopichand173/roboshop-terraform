@@ -18,7 +18,7 @@ resource "aws_route53_record" "record" {
 }
 
 resource "null_resource" "ansible"{
-  depends_on = [aws_route53_record.record]
+  depends_on = [aws_route53_record.record.id]
   provisioner "remote-exec"{
     connection {
       type        = "ssh"
@@ -28,8 +28,9 @@ resource "null_resource" "ansible"{
     }
 
     inline = [
-      "sudo pip3.11 install anisble",
-      "ansible-pull -i localhost, -u https://github.com/Gopichand173/roboshop-ansible roboshop.yml -e role_name=$(var.name)"
+      "sudo pip3.11 install ansible",
+      "ansible-pull -i localhost, -U https://github.com/Gopichand173/roboshop-ansible roboshop.yml -e role_name=${var.name}"
+
     ]
 
 
