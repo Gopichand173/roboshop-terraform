@@ -1,4 +1,4 @@
-# instances = {
+ instances = {
 #   frontend = {
 #     instance_type = "t3.small"
 #   }
@@ -29,7 +29,7 @@
 #   payment = {
 #     instance_type = "t3.small"
 #   }
-# }
+ }
 
 env       = "dev"
 ami       = "ami-0055977a6e828a4f4"
