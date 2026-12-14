@@ -28,5 +28,4 @@ prod-destroy: prod-init
 
 tools-infra:
 	git pull
-	rm -f .terraform/terraform.tfstate
-	cd tools ; terraform init ; terraform apply -auto-approve
+	cd tools ; rm -f .terraform/terraform.tfstate ; terraform init ; terraform apply -auto-approve
