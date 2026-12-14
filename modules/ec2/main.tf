@@ -5,13 +5,21 @@ resource "aws_instance" "instance" {
 
 
   tags = {
-    Name = local.name
+    Name = local.tagname
   }
 }
 
 resource "aws_route53_record" "record" {
   zone_id = var.zone_id
-  name    = local.name
+  name    = local.dnsname
+  type    = "A"
+  ttl     = 30
+  records = [aws_instance.instance.private_ip]
+}
+
+resource "aws_route53_record" "public" {
+  zone_id = var.zone_id
+  name    = local.tagname
   type    = "A"
   ttl     = 30
   records = [aws_instance.instance.private_ip]
