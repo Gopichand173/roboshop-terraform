@@ -32,6 +32,6 @@ instances = {
 }
 
 env       = "dev"
-ami       = "ami-0eec78ea4cbaaf5bd"
+ami       = "ami-0055977a6e828a4f4"
 zone_id   = "Z014237036RGA1HY7RU5N"
 zone_name = "gdevops72.com"

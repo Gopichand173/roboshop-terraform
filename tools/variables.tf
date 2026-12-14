@@ -11,5 +11,5 @@ variable "tools"{
 }
 
 variable "ami"{
-  default = "ami-0eec78ea4cbaaf5bd"
+  default = "ami-0055977a6e828a4f4"
 }
