@@ -27,12 +27,11 @@ resource "aws_route53_record" "public" {
 }
 
 resource "null_resource" "ansible"{
-  count = var.env == null ? 1 : 0
+  count = var.env == null ? 0 : 1
   depends_on = [aws_route53_record.record]
-  # triggers = {
-  #   instance_id = aws_instance.instance.id
-  #   always      = var.env == null ? timestamp() : "false"
-  # }
+  triggers = {
+     instance_id = aws_instance.instance.id
+   }
   provisioner "remote-exec"{
     connection {
       type        = "ssh"
