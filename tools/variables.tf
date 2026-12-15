@@ -13,3 +13,5 @@ variable "tools"{
 variable "ami"{
   default = "ami-0cc4715cad51cd99b"
 }
+
+variable token{}
