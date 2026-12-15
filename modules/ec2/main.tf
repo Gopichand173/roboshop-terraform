@@ -43,7 +43,7 @@ resource "null_resource" "ansible"{
 
     inline = [
       "sudo dnf install python3-pip -y",
-      "sudo pip3 install ansible",
+      "sudo pip3 install ansible hvac",
       "ansible-pull -i localhost, -U https://github.com/Gopichand173/roboshop-ansible roboshop.yml -e role_name=${var.name} -e token=${var.token} -e env=${var.env}"
       ]
 
