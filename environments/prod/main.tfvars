@@ -32,6 +32,6 @@
 # }
 
 env       = "prod"
-ami       = "ami-0eec78ea4cbaaf5bd"
+ami       = "ami-0cc4715cad51cd99b"
 zone_id   = "Z014237036RGA1HY7RU5N"
 zone_name = "gdevops72.com"
