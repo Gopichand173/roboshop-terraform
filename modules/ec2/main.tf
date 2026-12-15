@@ -36,15 +36,15 @@ resource "null_resource" "ansible"{
   provisioner "remote-exec"{
     connection {
       type        = "ssh"
-      user        = "ec2-user"
-      password    = "DevOps321"
+      user     = data.vault_generic_secret.ssh-creds.data["username"]
+      password = data.vault_generic_secret.ssh-creds.data["password"]
       host        = aws_instance.instance.private_ip
     }
 
     inline = [
       "sudo dnf install python3-pip -y",
       "sudo pip3 install ansible",
-      "ansible-pull -i localhost, -U https://github.com/Gopichand173/roboshop-ansible roboshop.yml -e role_name=${var.name}"
+      "ansible-pull -i localhost, -U https://github.com/Gopichand173/roboshop-ansible roboshop.yml -e role_name=${var.name} -e token=${var.token}"
       ]
 
 
