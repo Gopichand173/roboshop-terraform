@@ -7,6 +7,7 @@ module "ec2"{
   name          = each.key
   zone_id       = var.zone_id
   token         = var.token
+  disk_size     = each.value["disk_size"]
 
 
 }
