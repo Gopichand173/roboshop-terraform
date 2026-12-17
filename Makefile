@@ -10,7 +10,7 @@ dev-init: ## Dev Destroy
 	terraform init -backend-config=./environments/dev/state.tfvars
 
 dev-plan: ## Dev Plan
-	terraform plan -var-file=./environments/dev/main.tfvars
+	terraform plan -var-file=./environments/dev/main.tfvars -auto-approve -var token=$(token)
 
 dev-apply: dev-init ## Dev Apply
 	aws eks update-kubeconfig --name dev || true
