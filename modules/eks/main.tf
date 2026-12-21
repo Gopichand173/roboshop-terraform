@@ -1,6 +1,6 @@
 # 1. IAM role that the EKS service will use
 resource "aws_iam_role" "cluster" {
-  name = "eks-cluster-example"
+  name = "${var.env}-eks-cluster-role"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -27,7 +27,7 @@ resource "aws_iam_role_policy_attachment" "cluster_AmazonEKSClusterPolicy" {
 
 # 3. The EKS cluster (control plane)
 resource "aws_eks_cluster" "main" {
-  name     = "example"
+  name     = var.env
   role_arn = aws_iam_role.cluster.arn
   version  = "1.35"
 
