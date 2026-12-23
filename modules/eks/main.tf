@@ -99,3 +99,12 @@ resource "aws_eks_node_group" "example" {
     aws_iam_role_policy_attachment.example-AmazonEC2ContainerRegistryReadOnly,
   ]
 }
+resource "aws_eks_addon" "vpc_cni" {
+  cluster_name                = aws_eks_cluster.main.name
+  addon_name                  = "vpc-cni"
+  resolve_conflicts_on_create = "OVERWRITE"   # take over the default CNI EKS already installed
+
+  configuration_values = jsonencode({
+    enableNetworkPolicy = "true"              # ← the actual switch
+  })
+}
